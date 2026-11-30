@@ -456,16 +456,33 @@ if TYPE_CHECKING:
     from .identity_built_in_user_flow_attribute import IdentityBuiltInUserFlowAttribute
     from .identity_container import IdentityContainer
     from .identity_custom_user_flow_attribute import IdentityCustomUserFlowAttribute
+    from .identity_governance.access_package_assignment_required_rule import AccessPackageAssignmentRequiredRule
+    from .identity_governance.agent_identity_lifecycle import AgentIdentityLifecycle
+    from .identity_governance.agent_identity_lifecycle_policy import AgentIdentityLifecyclePolicy
+    from .identity_governance.attestation_compliance_issue import AttestationComplianceIssue
+    from .identity_governance.compliance_issue import ComplianceIssue
     from .identity_governance.custom_task_extension import CustomTaskExtension
+    from .identity_governance.guest_lifecycle_policy import GuestLifecyclePolicy
+    from .identity_governance.identity_lifecycle import IdentityLifecycle
+    from .identity_governance.inactivity_rule import InactivityRule
     from .identity_governance.insights import Insights
+    from .identity_governance.invitation_redemption_rule import InvitationRedemptionRule
     from .identity_governance.lifecycle_management_settings import LifecycleManagementSettings
+    from .identity_governance.lifecycle_policy import LifecyclePolicy
+    from .identity_governance.lifecycle_policy_priority_configuration import LifecyclePolicyPriorityConfiguration
+    from .identity_governance.lifecycle_policy_report import LifecyclePolicyReport
+    from .identity_governance.lifecycle_policy_rule import LifecyclePolicyRule
+    from .identity_governance.lifecycle_policy_subject_report import LifecyclePolicySubjectReport
     from .identity_governance.lifecycle_workflows_container import LifecycleWorkflowsContainer
+    from .identity_governance.periodic_attestation_rule import PeriodicAttestationRule
     from .identity_governance.run import Run
+    from .identity_governance.sponsor_presence_rule import SponsorPresenceRule
     from .identity_governance.subject_processing_result import SubjectProcessingResult
     from .identity_governance.task import Task
     from .identity_governance.task_definition import TaskDefinition
     from .identity_governance.task_processing_result import TaskProcessingResult
     from .identity_governance.task_report import TaskReport
+    from .identity_governance.user_identity_lifecycle import UserIdentityLifecycle
     from .identity_governance.user_processing_result import UserProcessingResult
     from .identity_governance.workflow_template import WorkflowTemplate
     from .identity_provider import IdentityProvider
@@ -747,6 +764,8 @@ if TYPE_CHECKING:
     from .protection_unit_base import ProtectionUnitBase
     from .provisioning_object_summary import ProvisioningObjectSummary
     from .public_key_infrastructure_root import PublicKeyInfrastructureRoot
+    from .pull_print_printer import PullPrintPrinter
+    from .pull_print_printer_create_operation import PullPrintPrinterCreateOperation
     from .qr_code import QrCode
     from .qr_code_pin_authentication_method import QrCodePinAuthenticationMethod
     from .qr_code_pin_authentication_method_configuration import QrCodePinAuthenticationMethodConfiguration
@@ -3049,26 +3068,90 @@ class Entity(AdditionalDataHolder, BackedModel, Parsable):
             from .identity_custom_user_flow_attribute import IdentityCustomUserFlowAttribute
 
             return IdentityCustomUserFlowAttribute()
+        if mapping_value.casefold() == "#microsoft.graph.identityGovernance.accessPackageAssignmentRequiredRule".casefold():
+            from .identity_governance.access_package_assignment_required_rule import AccessPackageAssignmentRequiredRule
+
+            return AccessPackageAssignmentRequiredRule()
+        if mapping_value.casefold() == "#microsoft.graph.identityGovernance.agentIdentityLifecycle".casefold():
+            from .identity_governance.agent_identity_lifecycle import AgentIdentityLifecycle
+
+            return AgentIdentityLifecycle()
+        if mapping_value.casefold() == "#microsoft.graph.identityGovernance.agentIdentityLifecyclePolicy".casefold():
+            from .identity_governance.agent_identity_lifecycle_policy import AgentIdentityLifecyclePolicy
+
+            return AgentIdentityLifecyclePolicy()
+        if mapping_value.casefold() == "#microsoft.graph.identityGovernance.attestationComplianceIssue".casefold():
+            from .identity_governance.attestation_compliance_issue import AttestationComplianceIssue
+
+            return AttestationComplianceIssue()
+        if mapping_value.casefold() == "#microsoft.graph.identityGovernance.complianceIssue".casefold():
+            from .identity_governance.compliance_issue import ComplianceIssue
+
+            return ComplianceIssue()
         if mapping_value.casefold() == "#microsoft.graph.identityGovernance.customTaskExtension".casefold():
             from .identity_governance.custom_task_extension import CustomTaskExtension
 
             return CustomTaskExtension()
+        if mapping_value.casefold() == "#microsoft.graph.identityGovernance.guestLifecyclePolicy".casefold():
+            from .identity_governance.guest_lifecycle_policy import GuestLifecyclePolicy
+
+            return GuestLifecyclePolicy()
+        if mapping_value.casefold() == "#microsoft.graph.identityGovernance.identityLifecycle".casefold():
+            from .identity_governance.identity_lifecycle import IdentityLifecycle
+
+            return IdentityLifecycle()
+        if mapping_value.casefold() == "#microsoft.graph.identityGovernance.inactivityRule".casefold():
+            from .identity_governance.inactivity_rule import InactivityRule
+
+            return InactivityRule()
         if mapping_value.casefold() == "#microsoft.graph.identityGovernance.insights".casefold():
             from .identity_governance.insights import Insights
 
             return Insights()
+        if mapping_value.casefold() == "#microsoft.graph.identityGovernance.invitationRedemptionRule".casefold():
+            from .identity_governance.invitation_redemption_rule import InvitationRedemptionRule
+
+            return InvitationRedemptionRule()
         if mapping_value.casefold() == "#microsoft.graph.identityGovernance.lifecycleManagementSettings".casefold():
             from .identity_governance.lifecycle_management_settings import LifecycleManagementSettings
 
             return LifecycleManagementSettings()
+        if mapping_value.casefold() == "#microsoft.graph.identityGovernance.lifecyclePolicy".casefold():
+            from .identity_governance.lifecycle_policy import LifecyclePolicy
+
+            return LifecyclePolicy()
+        if mapping_value.casefold() == "#microsoft.graph.identityGovernance.lifecyclePolicyPriorityConfiguration".casefold():
+            from .identity_governance.lifecycle_policy_priority_configuration import LifecyclePolicyPriorityConfiguration
+
+            return LifecyclePolicyPriorityConfiguration()
+        if mapping_value.casefold() == "#microsoft.graph.identityGovernance.lifecyclePolicyReport".casefold():
+            from .identity_governance.lifecycle_policy_report import LifecyclePolicyReport
+
+            return LifecyclePolicyReport()
+        if mapping_value.casefold() == "#microsoft.graph.identityGovernance.lifecyclePolicyRule".casefold():
+            from .identity_governance.lifecycle_policy_rule import LifecyclePolicyRule
+
+            return LifecyclePolicyRule()
+        if mapping_value.casefold() == "#microsoft.graph.identityGovernance.lifecyclePolicySubjectReport".casefold():
+            from .identity_governance.lifecycle_policy_subject_report import LifecyclePolicySubjectReport
+
+            return LifecyclePolicySubjectReport()
         if mapping_value.casefold() == "#microsoft.graph.identityGovernance.lifecycleWorkflowsContainer".casefold():
             from .identity_governance.lifecycle_workflows_container import LifecycleWorkflowsContainer
 
             return LifecycleWorkflowsContainer()
+        if mapping_value.casefold() == "#microsoft.graph.identityGovernance.periodicAttestationRule".casefold():
+            from .identity_governance.periodic_attestation_rule import PeriodicAttestationRule
+
+            return PeriodicAttestationRule()
         if mapping_value.casefold() == "#microsoft.graph.identityGovernance.run".casefold():
             from .identity_governance.run import Run
 
             return Run()
+        if mapping_value.casefold() == "#microsoft.graph.identityGovernance.sponsorPresenceRule".casefold():
+            from .identity_governance.sponsor_presence_rule import SponsorPresenceRule
+
+            return SponsorPresenceRule()
         if mapping_value.casefold() == "#microsoft.graph.identityGovernance.subjectProcessingResult".casefold():
             from .identity_governance.subject_processing_result import SubjectProcessingResult
 
@@ -3089,6 +3172,10 @@ class Entity(AdditionalDataHolder, BackedModel, Parsable):
             from .identity_governance.task_report import TaskReport
 
             return TaskReport()
+        if mapping_value.casefold() == "#microsoft.graph.identityGovernance.userIdentityLifecycle".casefold():
+            from .identity_governance.user_identity_lifecycle import UserIdentityLifecycle
+
+            return UserIdentityLifecycle()
         if mapping_value.casefold() == "#microsoft.graph.identityGovernance.userProcessingResult".casefold():
             from .identity_governance.user_processing_result import UserProcessingResult
 
@@ -4216,6 +4303,14 @@ class Entity(AdditionalDataHolder, BackedModel, Parsable):
             from .public_key_infrastructure_root import PublicKeyInfrastructureRoot
 
             return PublicKeyInfrastructureRoot()
+        if mapping_value.casefold() == "#microsoft.graph.pullPrintPrinter".casefold():
+            from .pull_print_printer import PullPrintPrinter
+
+            return PullPrintPrinter()
+        if mapping_value.casefold() == "#microsoft.graph.pullPrintPrinterCreateOperation".casefold():
+            from .pull_print_printer_create_operation import PullPrintPrinterCreateOperation
+
+            return PullPrintPrinterCreateOperation()
         if mapping_value.casefold() == "#microsoft.graph.qrCode".casefold():
             from .qr_code import QrCode
 
@@ -6554,16 +6649,33 @@ class Entity(AdditionalDataHolder, BackedModel, Parsable):
         from .identity_built_in_user_flow_attribute import IdentityBuiltInUserFlowAttribute
         from .identity_container import IdentityContainer
         from .identity_custom_user_flow_attribute import IdentityCustomUserFlowAttribute
+        from .identity_governance.access_package_assignment_required_rule import AccessPackageAssignmentRequiredRule
+        from .identity_governance.agent_identity_lifecycle import AgentIdentityLifecycle
+        from .identity_governance.agent_identity_lifecycle_policy import AgentIdentityLifecyclePolicy
+        from .identity_governance.attestation_compliance_issue import AttestationComplianceIssue
+        from .identity_governance.compliance_issue import ComplianceIssue
         from .identity_governance.custom_task_extension import CustomTaskExtension
+        from .identity_governance.guest_lifecycle_policy import GuestLifecyclePolicy
+        from .identity_governance.identity_lifecycle import IdentityLifecycle
+        from .identity_governance.inactivity_rule import InactivityRule
         from .identity_governance.insights import Insights
+        from .identity_governance.invitation_redemption_rule import InvitationRedemptionRule
         from .identity_governance.lifecycle_management_settings import LifecycleManagementSettings
+        from .identity_governance.lifecycle_policy import LifecyclePolicy
+        from .identity_governance.lifecycle_policy_priority_configuration import LifecyclePolicyPriorityConfiguration
+        from .identity_governance.lifecycle_policy_report import LifecyclePolicyReport
+        from .identity_governance.lifecycle_policy_rule import LifecyclePolicyRule
+        from .identity_governance.lifecycle_policy_subject_report import LifecyclePolicySubjectReport
         from .identity_governance.lifecycle_workflows_container import LifecycleWorkflowsContainer
+        from .identity_governance.periodic_attestation_rule import PeriodicAttestationRule
         from .identity_governance.run import Run
+        from .identity_governance.sponsor_presence_rule import SponsorPresenceRule
         from .identity_governance.subject_processing_result import SubjectProcessingResult
         from .identity_governance.task import Task
         from .identity_governance.task_definition import TaskDefinition
         from .identity_governance.task_processing_result import TaskProcessingResult
         from .identity_governance.task_report import TaskReport
+        from .identity_governance.user_identity_lifecycle import UserIdentityLifecycle
         from .identity_governance.user_processing_result import UserProcessingResult
         from .identity_governance.workflow_template import WorkflowTemplate
         from .identity_provider import IdentityProvider
@@ -6845,6 +6957,8 @@ class Entity(AdditionalDataHolder, BackedModel, Parsable):
         from .protection_unit_base import ProtectionUnitBase
         from .provisioning_object_summary import ProvisioningObjectSummary
         from .public_key_infrastructure_root import PublicKeyInfrastructureRoot
+        from .pull_print_printer import PullPrintPrinter
+        from .pull_print_printer_create_operation import PullPrintPrinterCreateOperation
         from .qr_code import QrCode
         from .qr_code_pin_authentication_method import QrCodePinAuthenticationMethod
         from .qr_code_pin_authentication_method_configuration import QrCodePinAuthenticationMethodConfiguration
@@ -7765,16 +7879,33 @@ class Entity(AdditionalDataHolder, BackedModel, Parsable):
         from .identity_built_in_user_flow_attribute import IdentityBuiltInUserFlowAttribute
         from .identity_container import IdentityContainer
         from .identity_custom_user_flow_attribute import IdentityCustomUserFlowAttribute
+        from .identity_governance.access_package_assignment_required_rule import AccessPackageAssignmentRequiredRule
+        from .identity_governance.agent_identity_lifecycle import AgentIdentityLifecycle
+        from .identity_governance.agent_identity_lifecycle_policy import AgentIdentityLifecyclePolicy
+        from .identity_governance.attestation_compliance_issue import AttestationComplianceIssue
+        from .identity_governance.compliance_issue import ComplianceIssue
         from .identity_governance.custom_task_extension import CustomTaskExtension
+        from .identity_governance.guest_lifecycle_policy import GuestLifecyclePolicy
+        from .identity_governance.identity_lifecycle import IdentityLifecycle
+        from .identity_governance.inactivity_rule import InactivityRule
         from .identity_governance.insights import Insights
+        from .identity_governance.invitation_redemption_rule import InvitationRedemptionRule
         from .identity_governance.lifecycle_management_settings import LifecycleManagementSettings
+        from .identity_governance.lifecycle_policy import LifecyclePolicy
+        from .identity_governance.lifecycle_policy_priority_configuration import LifecyclePolicyPriorityConfiguration
+        from .identity_governance.lifecycle_policy_report import LifecyclePolicyReport
+        from .identity_governance.lifecycle_policy_rule import LifecyclePolicyRule
+        from .identity_governance.lifecycle_policy_subject_report import LifecyclePolicySubjectReport
         from .identity_governance.lifecycle_workflows_container import LifecycleWorkflowsContainer
+        from .identity_governance.periodic_attestation_rule import PeriodicAttestationRule
         from .identity_governance.run import Run
+        from .identity_governance.sponsor_presence_rule import SponsorPresenceRule
         from .identity_governance.subject_processing_result import SubjectProcessingResult
         from .identity_governance.task import Task
         from .identity_governance.task_definition import TaskDefinition
         from .identity_governance.task_processing_result import TaskProcessingResult
         from .identity_governance.task_report import TaskReport
+        from .identity_governance.user_identity_lifecycle import UserIdentityLifecycle
         from .identity_governance.user_processing_result import UserProcessingResult
         from .identity_governance.workflow_template import WorkflowTemplate
         from .identity_provider import IdentityProvider
@@ -8056,6 +8187,8 @@ class Entity(AdditionalDataHolder, BackedModel, Parsable):
         from .protection_unit_base import ProtectionUnitBase
         from .provisioning_object_summary import ProvisioningObjectSummary
         from .public_key_infrastructure_root import PublicKeyInfrastructureRoot
+        from .pull_print_printer import PullPrintPrinter
+        from .pull_print_printer_create_operation import PullPrintPrinterCreateOperation
         from .qr_code import QrCode
         from .qr_code_pin_authentication_method import QrCodePinAuthenticationMethod
         from .qr_code_pin_authentication_method_configuration import QrCodePinAuthenticationMethodConfiguration

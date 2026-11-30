@@ -10,6 +10,7 @@ if TYPE_CHECKING:
     from .printer import Printer
     from .printer_base import PrinterBase
     from .printer_share_viewpoint import PrinterShareViewpoint
+    from .pull_print_printer import PullPrintPrinter
     from .user import User
 
 from .printer_base import PrinterBase
@@ -26,8 +27,12 @@ class PrinterShare(PrinterBase, Parsable):
     allowed_users: Optional[list[User]] = None
     # The DateTimeOffset when the printer share was created. Read-only.
     created_date_time: Optional[datetime.datetime] = None
-    # The printer that this printer share is related to.
+    # Indicates whether print jobs that are sent to this printer share are held in the cloud until a user releases them at the printer.
+    hold_jobs_for_secure_release: Optional[bool] = None
+    # The printer associated with this printer share.
     printer: Optional[Printer] = None
+    # The pull print printer that is associated with this printer share.
+    pull_print_printer: Optional[PullPrintPrinter] = None
     # Additional data for a printer share as viewed by the signed-in user.
     view_point: Optional[PrinterShareViewpoint] = None
     
@@ -51,12 +56,14 @@ class PrinterShare(PrinterBase, Parsable):
         from .printer import Printer
         from .printer_base import PrinterBase
         from .printer_share_viewpoint import PrinterShareViewpoint
+        from .pull_print_printer import PullPrintPrinter
         from .user import User
 
         from .group import Group
         from .printer import Printer
         from .printer_base import PrinterBase
         from .printer_share_viewpoint import PrinterShareViewpoint
+        from .pull_print_printer import PullPrintPrinter
         from .user import User
 
         fields: dict[str, Callable[[Any], None]] = {
@@ -64,7 +71,9 @@ class PrinterShare(PrinterBase, Parsable):
             "allowedGroups": lambda n : setattr(self, 'allowed_groups', n.get_collection_of_object_values(Group)),
             "allowedUsers": lambda n : setattr(self, 'allowed_users', n.get_collection_of_object_values(User)),
             "createdDateTime": lambda n : setattr(self, 'created_date_time', n.get_datetime_value()),
+            "holdJobsForSecureRelease": lambda n : setattr(self, 'hold_jobs_for_secure_release', n.get_bool_value()),
             "printer": lambda n : setattr(self, 'printer', n.get_object_value(Printer)),
+            "pullPrintPrinter": lambda n : setattr(self, 'pull_print_printer', n.get_object_value(PullPrintPrinter)),
             "viewPoint": lambda n : setattr(self, 'view_point', n.get_object_value(PrinterShareViewpoint)),
         }
         super_fields = super().get_field_deserializers()
@@ -84,7 +93,9 @@ class PrinterShare(PrinterBase, Parsable):
         writer.write_collection_of_object_values("allowedGroups", self.allowed_groups)
         writer.write_collection_of_object_values("allowedUsers", self.allowed_users)
         writer.write_datetime_value("createdDateTime", self.created_date_time)
+        writer.write_bool_value("holdJobsForSecureRelease", self.hold_jobs_for_secure_release)
         writer.write_object_value("printer", self.printer)
+        writer.write_object_value("pullPrintPrinter", self.pull_print_printer)
         writer.write_object_value("viewPoint", self.view_point)
     
 

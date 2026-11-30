@@ -19,6 +19,7 @@ if TYPE_CHECKING:
     from .connectors.connectors_request_builder import ConnectorsRequestBuilder
     from .operations.operations_request_builder import OperationsRequestBuilder
     from .printers.printers_request_builder import PrintersRequestBuilder
+    from .pull_print_printers.pull_print_printers_request_builder import PullPrintPrintersRequestBuilder
     from .services.services_request_builder import ServicesRequestBuilder
     from .shares.shares_request_builder import SharesRequestBuilder
     from .task_definitions.task_definitions_request_builder import TaskDefinitionsRequestBuilder
@@ -141,6 +142,15 @@ class PrintRequestBuilder(BaseRequestBuilder):
         from .printers.printers_request_builder import PrintersRequestBuilder
 
         return PrintersRequestBuilder(self.request_adapter, self.path_parameters)
+    
+    @property
+    def pull_print_printers(self) -> PullPrintPrintersRequestBuilder:
+        """
+        Provides operations to manage the pullPrintPrinters property of the microsoft.graph.print entity.
+        """
+        from .pull_print_printers.pull_print_printers_request_builder import PullPrintPrintersRequestBuilder
+
+        return PullPrintPrintersRequestBuilder(self.request_adapter, self.path_parameters)
     
     @property
     def services(self) -> ServicesRequestBuilder:

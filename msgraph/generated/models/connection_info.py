@@ -6,6 +6,7 @@ from kiota_abstractions.store import BackedModel, BackingStore, BackingStoreFact
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
+    from .external_sap_ac_connection_info import ExternalSapAcConnectionInfo
     from .external_token_based_sap_iag_connection_info import ExternalTokenBasedSapIagConnectionInfo
 
 @dataclass
@@ -36,6 +37,10 @@ class ConnectionInfo(AdditionalDataHolder, BackedModel, Parsable):
             mapping_value = None
         if not mapping_value:
             return ConnectionInfo()
+        if mapping_value.casefold() == "#microsoft.graph.externalSapAcConnectionInfo".casefold():
+            from .external_sap_ac_connection_info import ExternalSapAcConnectionInfo
+
+            return ExternalSapAcConnectionInfo()
         if mapping_value.casefold() == "#microsoft.graph.externalTokenBasedSapIagConnectionInfo".casefold():
             from .external_token_based_sap_iag_connection_info import ExternalTokenBasedSapIagConnectionInfo
 
@@ -47,8 +52,10 @@ class ConnectionInfo(AdditionalDataHolder, BackedModel, Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
+        from .external_sap_ac_connection_info import ExternalSapAcConnectionInfo
         from .external_token_based_sap_iag_connection_info import ExternalTokenBasedSapIagConnectionInfo
 
+        from .external_sap_ac_connection_info import ExternalSapAcConnectionInfo
         from .external_token_based_sap_iag_connection_info import ExternalTokenBasedSapIagConnectionInfo
 
         fields: dict[str, Callable[[Any], None]] = {

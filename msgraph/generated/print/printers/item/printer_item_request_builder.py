@@ -18,6 +18,7 @@ if TYPE_CHECKING:
     from ....models.printer import Printer
     from .connectors.connectors_request_builder import ConnectorsRequestBuilder
     from .jobs.jobs_request_builder import JobsRequestBuilder
+    from .pull_print_printers.pull_print_printers_request_builder import PullPrintPrintersRequestBuilder
     from .restore_factory_defaults.restore_factory_defaults_request_builder import RestoreFactoryDefaultsRequestBuilder
     from .shares.shares_request_builder import SharesRequestBuilder
     from .task_triggers.task_triggers_request_builder import TaskTriggersRequestBuilder
@@ -163,6 +164,15 @@ class PrinterItemRequestBuilder(BaseRequestBuilder):
         from .jobs.jobs_request_builder import JobsRequestBuilder
 
         return JobsRequestBuilder(self.request_adapter, self.path_parameters)
+    
+    @property
+    def pull_print_printers(self) -> PullPrintPrintersRequestBuilder:
+        """
+        Provides operations to manage the pullPrintPrinters property of the microsoft.graph.printer entity.
+        """
+        from .pull_print_printers.pull_print_printers_request_builder import PullPrintPrintersRequestBuilder
+
+        return PullPrintPrintersRequestBuilder(self.request_adapter, self.path_parameters)
     
     @property
     def restore_factory_defaults(self) -> RestoreFactoryDefaultsRequestBuilder:

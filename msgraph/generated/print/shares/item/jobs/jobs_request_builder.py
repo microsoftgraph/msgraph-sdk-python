@@ -19,6 +19,8 @@ if TYPE_CHECKING:
     from .....models.print_job_collection_response import PrintJobCollectionResponse
     from .count.count_request_builder import CountRequestBuilder
     from .item.print_job_item_request_builder import PrintJobItemRequestBuilder
+    from .release.release_request_builder import ReleaseRequestBuilder
+    from .release_wait.release_wait_request_builder import ReleaseWaitRequestBuilder
 
 class JobsRequestBuilder(BaseRequestBuilder):
     """
@@ -136,6 +138,24 @@ class JobsRequestBuilder(BaseRequestBuilder):
         from .count.count_request_builder import CountRequestBuilder
 
         return CountRequestBuilder(self.request_adapter, self.path_parameters)
+    
+    @property
+    def release(self) -> ReleaseRequestBuilder:
+        """
+        Provides operations to call the release method.
+        """
+        from .release.release_request_builder import ReleaseRequestBuilder
+
+        return ReleaseRequestBuilder(self.request_adapter, self.path_parameters)
+    
+    @property
+    def release_wait(self) -> ReleaseWaitRequestBuilder:
+        """
+        Provides operations to call the releaseWait method.
+        """
+        from .release_wait.release_wait_request_builder import ReleaseWaitRequestBuilder
+
+        return ReleaseWaitRequestBuilder(self.request_adapter, self.path_parameters)
     
     @dataclass
     class JobsRequestBuilderGetQueryParameters():

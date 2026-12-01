@@ -32,7 +32,7 @@ class RightsRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[RightsRequestBuilderGetQueryParameters]] = None) -> Optional[UsageRightsIncluded]:
         """
-        Get the usage rights granted to the calling user for a specific sensitivity label that has admin-defined permissions.
+        Get the usage rights granted to the calling user for a specific sensitivity label that has admin-defined permissions. Before calling this API, ensure that your organization meets the following requirements:
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[UsageRightsIncluded]
         Find more info here: https://learn.microsoft.com/graph/api/usagerightsincluded-get?view=graph-rest-1.0
@@ -53,7 +53,7 @@ class RightsRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[RightsRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
-        Get the usage rights granted to the calling user for a specific sensitivity label that has admin-defined permissions.
+        Get the usage rights granted to the calling user for a specific sensitivity label that has admin-defined permissions. Before calling this API, ensure that your organization meets the following requirements:
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
@@ -75,7 +75,7 @@ class RightsRequestBuilder(BaseRequestBuilder):
     @dataclass
     class RightsRequestBuilderGetQueryParameters():
         """
-        Get the usage rights granted to the calling user for a specific sensitivity label that has admin-defined permissions.
+        Get the usage rights granted to the calling user for a specific sensitivity label that has admin-defined permissions. Before calling this API, ensure that your organization meets the following requirements:
         """
         def get_query_parameter(self,original_name: str) -> str:
             """

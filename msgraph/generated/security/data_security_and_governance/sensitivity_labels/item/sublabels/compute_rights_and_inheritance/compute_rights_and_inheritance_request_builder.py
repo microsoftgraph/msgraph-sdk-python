@@ -33,7 +33,7 @@ class ComputeRightsAndInheritanceRequestBuilder(BaseRequestBuilder):
     
     async def post(self,body: ComputeRightsAndInheritancePostRequestBody, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[ComputeRightsAndInheritanceResult]:
         """
-        Computes the rights and inheritance for sensitivity labels based on the input content and labels.
+        Computes the rights and inheritance for sensitivity labels based on the input content and labels. Before calling this API, ensure that your organization meets the following requirements:
         param body: The request body
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[ComputeRightsAndInheritanceResult]
@@ -57,7 +57,7 @@ class ComputeRightsAndInheritanceRequestBuilder(BaseRequestBuilder):
     
     def to_post_request_information(self,body: ComputeRightsAndInheritancePostRequestBody, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Computes the rights and inheritance for sensitivity labels based on the input content and labels.
+        Computes the rights and inheritance for sensitivity labels based on the input content and labels. Before calling this API, ensure that your organization meets the following requirements:
         param body: The request body
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation

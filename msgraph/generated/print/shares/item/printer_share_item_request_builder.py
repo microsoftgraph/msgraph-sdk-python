@@ -20,6 +20,7 @@ if TYPE_CHECKING:
     from .allowed_users.allowed_users_request_builder import AllowedUsersRequestBuilder
     from .jobs.jobs_request_builder import JobsRequestBuilder
     from .printer.printer_request_builder import PrinterRequestBuilder
+    from .pull_print_printer.pull_print_printer_request_builder import PullPrintPrinterRequestBuilder
 
 class PrinterShareItemRequestBuilder(BaseRequestBuilder):
     """
@@ -180,6 +181,15 @@ class PrinterShareItemRequestBuilder(BaseRequestBuilder):
         from .printer.printer_request_builder import PrinterRequestBuilder
 
         return PrinterRequestBuilder(self.request_adapter, self.path_parameters)
+    
+    @property
+    def pull_print_printer(self) -> PullPrintPrinterRequestBuilder:
+        """
+        Provides operations to manage the pullPrintPrinter property of the microsoft.graph.printerShare entity.
+        """
+        from .pull_print_printer.pull_print_printer_request_builder import PullPrintPrinterRequestBuilder
+
+        return PullPrintPrinterRequestBuilder(self.request_adapter, self.path_parameters)
     
     @dataclass
     class PrinterShareItemRequestBuilderDeleteRequestConfiguration(RequestConfiguration[QueryParameters]):

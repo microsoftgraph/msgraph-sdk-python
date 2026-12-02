@@ -13,6 +13,7 @@ if TYPE_CHECKING:
     from .printer_share import PrinterShare
     from .printer_status import PrinterStatus
     from .print_job import PrintJob
+    from .pull_print_printer import PullPrintPrinter
 
 from .entity import Entity
 
@@ -63,6 +64,10 @@ class PrinterBase(Entity, Parsable):
             from .printer_share import PrinterShare
 
             return PrinterShare()
+        if mapping_value.casefold() == "#microsoft.graph.pullPrintPrinter".casefold():
+            from .pull_print_printer import PullPrintPrinter
+
+            return PullPrintPrinter()
         return PrinterBase()
     
     def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
@@ -78,6 +83,7 @@ class PrinterBase(Entity, Parsable):
         from .printer_share import PrinterShare
         from .printer_status import PrinterStatus
         from .print_job import PrintJob
+        from .pull_print_printer import PullPrintPrinter
 
         from .entity import Entity
         from .printer import Printer
@@ -87,6 +93,7 @@ class PrinterBase(Entity, Parsable):
         from .printer_share import PrinterShare
         from .printer_status import PrinterStatus
         from .print_job import PrintJob
+        from .pull_print_printer import PullPrintPrinter
 
         fields: dict[str, Callable[[Any], None]] = {
             "capabilities": lambda n : setattr(self, 'capabilities', n.get_object_value(PrinterCapabilities)),

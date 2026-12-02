@@ -19,6 +19,7 @@ if TYPE_CHECKING:
     from .endpoint import Endpoint
     from .federated_identity_credential import FederatedIdentityCredential
     from .home_realm_discovery_policy import HomeRealmDiscoveryPolicy
+    from .identity_governance.identity_lifecycle import IdentityLifecycle
     from .informational_url import InformationalUrl
     from .key_credential import KeyCredential
     from .o_auth2_permission_grant import OAuth2PermissionGrant
@@ -94,6 +95,8 @@ class ServicePrincipal(DirectoryObject, Parsable):
     is_disabled: Optional[bool] = None
     # The collection of key credentials associated with the service principal. Not nullable. Supports $filter (eq, not, ge, le).
     key_credentials: Optional[list[KeyCredential]] = None
+    # The lifecycle policy state of the service principal. Read-only.
+    lifecycle: Optional[IdentityLifecycle] = None
     # Specifies the URL where the service provider redirects the user to Microsoft Entra ID to authenticate. Microsoft Entra ID uses the URL to launch the application from Microsoft 365 or the Microsoft Entra My Apps. When blank, Microsoft Entra ID performs IdP-initiated sign-on for applications configured with SAML-based single sign-on. The user launches the application from Microsoft 365, the Microsoft Entra My Apps, or the Microsoft Entra SSO URL.
     login_url: Optional[str] = None
     # Specifies the URL that the Microsoft's authorization service uses to sign out a user using OpenID Connect front-channel, back-channel, or SAML sign out protocols.
@@ -191,6 +194,7 @@ class ServicePrincipal(DirectoryObject, Parsable):
         from .endpoint import Endpoint
         from .federated_identity_credential import FederatedIdentityCredential
         from .home_realm_discovery_policy import HomeRealmDiscoveryPolicy
+        from .identity_governance.identity_lifecycle import IdentityLifecycle
         from .informational_url import InformationalUrl
         from .key_credential import KeyCredential
         from .o_auth2_permission_grant import OAuth2PermissionGrant
@@ -217,6 +221,7 @@ class ServicePrincipal(DirectoryObject, Parsable):
         from .endpoint import Endpoint
         from .federated_identity_credential import FederatedIdentityCredential
         from .home_realm_discovery_policy import HomeRealmDiscoveryPolicy
+        from .identity_governance.identity_lifecycle import IdentityLifecycle
         from .informational_url import InformationalUrl
         from .key_credential import KeyCredential
         from .o_auth2_permission_grant import OAuth2PermissionGrant
@@ -259,6 +264,7 @@ class ServicePrincipal(DirectoryObject, Parsable):
             "info": lambda n : setattr(self, 'info', n.get_object_value(InformationalUrl)),
             "isDisabled": lambda n : setattr(self, 'is_disabled', n.get_bool_value()),
             "keyCredentials": lambda n : setattr(self, 'key_credentials', n.get_collection_of_object_values(KeyCredential)),
+            "lifecycle": lambda n : setattr(self, 'lifecycle', n.get_object_value(IdentityLifecycle)),
             "loginUrl": lambda n : setattr(self, 'login_url', n.get_str_value()),
             "logoutUrl": lambda n : setattr(self, 'logout_url', n.get_str_value()),
             "memberOf": lambda n : setattr(self, 'member_of', n.get_collection_of_object_values(DirectoryObject)),
@@ -327,6 +333,7 @@ class ServicePrincipal(DirectoryObject, Parsable):
         writer.write_object_value("info", self.info)
         writer.write_bool_value("isDisabled", self.is_disabled)
         writer.write_collection_of_object_values("keyCredentials", self.key_credentials)
+        writer.write_object_value("lifecycle", self.lifecycle)
         writer.write_str_value("loginUrl", self.login_url)
         writer.write_str_value("logoutUrl", self.logout_url)
         writer.write_collection_of_object_values("memberOf", self.member_of)

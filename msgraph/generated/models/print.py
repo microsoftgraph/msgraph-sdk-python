@@ -13,6 +13,7 @@ if TYPE_CHECKING:
     from .print_service import PrintService
     from .print_settings import PrintSettings
     from .print_task_definition import PrintTaskDefinition
+    from .pull_print_printer import PullPrintPrinter
 
 @dataclass
 class Print(AdditionalDataHolder, BackedModel, Parsable):
@@ -29,6 +30,8 @@ class Print(AdditionalDataHolder, BackedModel, Parsable):
     operations: Optional[list[PrintOperation]] = None
     # The list of printers registered in the tenant.
     printers: Optional[list[Printer]] = None
+    # The list of pull print printers registered in the tenant.
+    pull_print_printers: Optional[list[PullPrintPrinter]] = None
     # The list of available Universal Print service endpoints.
     services: Optional[list[PrintService]] = None
     # Tenant-wide settings for the Universal Print service.
@@ -61,6 +64,7 @@ class Print(AdditionalDataHolder, BackedModel, Parsable):
         from .print_service import PrintService
         from .print_settings import PrintSettings
         from .print_task_definition import PrintTaskDefinition
+        from .pull_print_printer import PullPrintPrinter
 
         from .printer import Printer
         from .printer_share import PrinterShare
@@ -69,12 +73,14 @@ class Print(AdditionalDataHolder, BackedModel, Parsable):
         from .print_service import PrintService
         from .print_settings import PrintSettings
         from .print_task_definition import PrintTaskDefinition
+        from .pull_print_printer import PullPrintPrinter
 
         fields: dict[str, Callable[[Any], None]] = {
             "connectors": lambda n : setattr(self, 'connectors', n.get_collection_of_object_values(PrintConnector)),
             "@odata.type": lambda n : setattr(self, 'odata_type', n.get_str_value()),
             "operations": lambda n : setattr(self, 'operations', n.get_collection_of_object_values(PrintOperation)),
             "printers": lambda n : setattr(self, 'printers', n.get_collection_of_object_values(Printer)),
+            "pullPrintPrinters": lambda n : setattr(self, 'pull_print_printers', n.get_collection_of_object_values(PullPrintPrinter)),
             "services": lambda n : setattr(self, 'services', n.get_collection_of_object_values(PrintService)),
             "settings": lambda n : setattr(self, 'settings', n.get_object_value(PrintSettings)),
             "shares": lambda n : setattr(self, 'shares', n.get_collection_of_object_values(PrinterShare)),
@@ -94,6 +100,7 @@ class Print(AdditionalDataHolder, BackedModel, Parsable):
         writer.write_str_value("@odata.type", self.odata_type)
         writer.write_collection_of_object_values("operations", self.operations)
         writer.write_collection_of_object_values("printers", self.printers)
+        writer.write_collection_of_object_values("pullPrintPrinters", self.pull_print_printers)
         writer.write_collection_of_object_values("services", self.services)
         writer.write_object_value("settings", self.settings)
         writer.write_collection_of_object_values("shares", self.shares)

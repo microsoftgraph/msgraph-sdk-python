@@ -26,6 +26,8 @@ from .entity import Entity
 class AuthenticationMethod(Entity, Parsable):
     # Represents the date and time when an entity was created. Read-only.
     created_date_time: Optional[datetime.datetime] = None
+    # The date and time of the authentication method's latest successful use, when usage data is available. Read-only. Nullable. The timestamp uses ISO 8601 format and is always in UTC. For example, 2026-10-28T15:30:00Z.
+    last_used_date_time: Optional[datetime.datetime] = None
     # The OdataType property
     odata_type: Optional[str] = None
     
@@ -130,6 +132,7 @@ class AuthenticationMethod(Entity, Parsable):
 
         fields: dict[str, Callable[[Any], None]] = {
             "createdDateTime": lambda n : setattr(self, 'created_date_time', n.get_datetime_value()),
+            "lastUsedDateTime": lambda n : setattr(self, 'last_used_date_time', n.get_datetime_value()),
         }
         super_fields = super().get_field_deserializers()
         fields.update(super_fields)
@@ -145,5 +148,6 @@ class AuthenticationMethod(Entity, Parsable):
             raise TypeError("writer cannot be null.")
         super().serialize(writer)
         writer.write_datetime_value("createdDateTime", self.created_date_time)
+        writer.write_datetime_value("lastUsedDateTime", self.last_used_date_time)
     
 

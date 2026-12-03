@@ -10,6 +10,7 @@ if TYPE_CHECKING:
     from .copilot_package_request_status import CopilotPackageRequestStatus
     from .copilot_package_request_type import CopilotPackageRequestType
     from .entity import Entity
+    from .package_access_entity import PackageAccessEntity
     from .package_status import PackageStatus
     from .package_type import PackageType
 
@@ -45,6 +46,8 @@ class CopilotPackage(Entity, Parsable):
     odata_type: Optional[str] = None
     # The ownerId property
     owner_id: Optional[str] = None
+    # The owners property
+    owners: Optional[list[PackageAccessEntity]] = None
     # The platform property
     platform: Optional[str] = None
     # The publisher property
@@ -95,6 +98,7 @@ class CopilotPackage(Entity, Parsable):
         from .copilot_package_request_status import CopilotPackageRequestStatus
         from .copilot_package_request_type import CopilotPackageRequestType
         from .entity import Entity
+        from .package_access_entity import PackageAccessEntity
         from .package_status import PackageStatus
         from .package_type import PackageType
 
@@ -102,6 +106,7 @@ class CopilotPackage(Entity, Parsable):
         from .copilot_package_request_status import CopilotPackageRequestStatus
         from .copilot_package_request_type import CopilotPackageRequestType
         from .entity import Entity
+        from .package_access_entity import PackageAccessEntity
         from .package_status import PackageStatus
         from .package_type import PackageType
 
@@ -119,6 +124,7 @@ class CopilotPackage(Entity, Parsable):
             "manifestId": lambda n : setattr(self, 'manifest_id', n.get_str_value()),
             "manifestVersion": lambda n : setattr(self, 'manifest_version', n.get_str_value()),
             "ownerId": lambda n : setattr(self, 'owner_id', n.get_str_value()),
+            "owners": lambda n : setattr(self, 'owners', n.get_collection_of_object_values(PackageAccessEntity)),
             "platform": lambda n : setattr(self, 'platform', n.get_str_value()),
             "publisher": lambda n : setattr(self, 'publisher', n.get_str_value()),
             "requestStatus": lambda n : setattr(self, 'request_status', n.get_enum_value(CopilotPackageRequestStatus)),
@@ -155,6 +161,7 @@ class CopilotPackage(Entity, Parsable):
         writer.write_str_value("manifestId", self.manifest_id)
         writer.write_str_value("manifestVersion", self.manifest_version)
         writer.write_str_value("ownerId", self.owner_id)
+        writer.write_collection_of_object_values("owners", self.owners)
         writer.write_str_value("platform", self.platform)
         writer.write_str_value("publisher", self.publisher)
         writer.write_enum_value("requestStatus", self.request_status)

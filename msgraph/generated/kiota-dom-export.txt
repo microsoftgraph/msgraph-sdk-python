@@ -110453,6 +110453,26 @@ msgraph.generated.invitations.invitedUserSponsors.item.DirectoryObjectItemReques
 msgraph.generated.invitations.invitedUserSponsors.item.DirectoryObjectItemRequestBuilder::|public|to_get_request_information(request_configuration?:RequestConfiguration[DirectoryObjectItemRequestBuilderGetQueryParameters]):RequestInformation
 msgraph.generated.invitations.invitedUserSponsors.item.DirectoryObjectItemRequestBuilder::|public|url_template:str
 msgraph.generated.invitations.invitedUserSponsors.item.DirectoryObjectItemRequestBuilder::|public|with_url(raw_url:str):DirectoryObjectItemRequestBuilder
+msgraph.generated.models.A2aAuthorization::|public|additional_data():dict[str, Any]
+msgraph.generated.models.A2aAuthorization::|public|additional_data(value:dict[str, Any]):None
+msgraph.generated.models.A2aAuthorization::|public|backing_store:BackingStore
+msgraph.generated.models.A2aAuthorization::|public|constructor():None
+msgraph.generated.models.A2aAuthorization::|public|get_field_deserializers():dict[str, Callable[[ParseNode], None]]
+msgraph.generated.models.A2aAuthorization::|public|odata_type():str
+msgraph.generated.models.A2aAuthorization::|public|odata_type(value:str):None
+msgraph.generated.models.A2aAuthorization::|public|reference_id():str
+msgraph.generated.models.A2aAuthorization::|public|reference_id(value:str):None
+msgraph.generated.models.A2aAuthorization::|public|serialize(writer:SerializationWriter):None
+msgraph.generated.models.A2aAuthorization::|public|type():A2aAuthorizationType
+msgraph.generated.models.A2aAuthorization::|public|type(value:A2aAuthorizationType):None
+msgraph.generated.models.A2aAuthorization::|static|public|create_from_discriminator_value(parse_node:ParseNode):A2aAuthorization
+msgraph.generated.models.A2aAuthorizationType::0000-None_
+msgraph.generated.models.A2aAuthorizationType::0001-OAuthPluginVault
+msgraph.generated.models.A2aAuthorizationType::0002-ApiKeyPluginVault
+msgraph.generated.models.A2aAuthorizationType::0003-DynamicClientRegistration
+msgraph.generated.models.A2aAuthorizationType::0004-ConnectionVault
+msgraph.generated.models.A2aAuthorizationType::0005-UnknownFutureValue
+msgraph.generated.models.A2aAuthorization~~>AdditionalDataHolder; BackedModel; Parsable
 msgraph.generated.models.AadUserConversationMember-->ConversationMember
 msgraph.generated.models.AadUserConversationMember::|public|constructor():None
 msgraph.generated.models.AadUserConversationMember::|public|email():str
@@ -112255,6 +112275,38 @@ msgraph.generated.models.AgentIdentityBlueprintPrincipal::|public|serialize(writ
 msgraph.generated.models.AgentIdentityBlueprintPrincipal::|public|sponsors():list[DirectoryObject]
 msgraph.generated.models.AgentIdentityBlueprintPrincipal::|public|sponsors(value:list[DirectoryObject]):None
 msgraph.generated.models.AgentIdentityBlueprintPrincipal::|static|public|create_from_discriminator_value(parse_node:ParseNode):AgentIdentityBlueprintPrincipal
+msgraph.generated.models.AgentRegistration-->Entity
+msgraph.generated.models.AgentRegistration::|public|a2a_authorization():A2aAuthorization
+msgraph.generated.models.AgentRegistration::|public|a2a_authorization(value:A2aAuthorization):None
+msgraph.generated.models.AgentRegistration::|public|agent_identity_blueprint_id():str
+msgraph.generated.models.AgentRegistration::|public|agent_identity_blueprint_id(value:str):None
+msgraph.generated.models.AgentRegistration::|public|agent_identity_id():str
+msgraph.generated.models.AgentRegistration::|public|agent_identity_id(value:str):None
+msgraph.generated.models.AgentRegistration::|public|constructor():None
+msgraph.generated.models.AgentRegistration::|public|created_by():str
+msgraph.generated.models.AgentRegistration::|public|created_by(value:str):None
+msgraph.generated.models.AgentRegistration::|public|description():str
+msgraph.generated.models.AgentRegistration::|public|description(value:str):None
+msgraph.generated.models.AgentRegistration::|public|display_name():str
+msgraph.generated.models.AgentRegistration::|public|display_name(value:str):None
+msgraph.generated.models.AgentRegistration::|public|get_field_deserializers():dict[str, Callable[[ParseNode], None]]
+msgraph.generated.models.AgentRegistration::|public|last_published_by():str
+msgraph.generated.models.AgentRegistration::|public|last_published_by(value:str):None
+msgraph.generated.models.AgentRegistration::|public|managed_by_app_id():str
+msgraph.generated.models.AgentRegistration::|public|managed_by_app_id(value:str):None
+msgraph.generated.models.AgentRegistration::|public|odata_type:str
+msgraph.generated.models.AgentRegistration::|public|originating_store():str
+msgraph.generated.models.AgentRegistration::|public|originating_store(value:str):None
+msgraph.generated.models.AgentRegistration::|public|owner_ids():list[str]
+msgraph.generated.models.AgentRegistration::|public|owner_ids(value:list[str]):None
+msgraph.generated.models.AgentRegistration::|public|serialize(writer:SerializationWriter):None
+msgraph.generated.models.AgentRegistration::|public|source_agent_id():str
+msgraph.generated.models.AgentRegistration::|public|source_agent_id(value:str):None
+msgraph.generated.models.AgentRegistration::|public|source_created_date_time():datetime.datetime
+msgraph.generated.models.AgentRegistration::|public|source_created_date_time(value:datetime.datetime):None
+msgraph.generated.models.AgentRegistration::|public|source_last_modified_date_time():datetime.datetime
+msgraph.generated.models.AgentRegistration::|public|source_last_modified_date_time(value:datetime.datetime):None
+msgraph.generated.models.AgentRegistration::|static|public|create_from_discriminator_value(parse_node:ParseNode):AgentRegistration
 msgraph.generated.models.AgentUser-->User
 msgraph.generated.models.AgentUser::|public|constructor():None
 msgraph.generated.models.AgentUser::|public|get_field_deserializers():dict[str, Callable[[ParseNode], None]]
@@ -119111,6 +119163,7 @@ msgraph.generated.models.ChannelMembershipType::0000-Standard
 msgraph.generated.models.ChannelMembershipType::0001-Private
 msgraph.generated.models.ChannelMembershipType::0002-UnknownFutureValue
 msgraph.generated.models.ChannelMembershipType::0003-Shared
+msgraph.generated.models.ChannelMembershipType::0004-UnTyped
 msgraph.generated.models.ChannelMembersNotificationRecipient-->TeamworkNotificationRecipient
 msgraph.generated.models.ChannelMembersNotificationRecipient::|public|channel_id():str
 msgraph.generated.models.ChannelMembersNotificationRecipient::|public|channel_id(value:str):None
@@ -122265,6 +122318,8 @@ msgraph.generated.models.CopilotPackageRequestInfo::|public|identifier():str
 msgraph.generated.models.CopilotPackageRequestInfo::|public|identifier(value:str):None
 msgraph.generated.models.CopilotPackageRequestInfo::|public|odata_type():str
 msgraph.generated.models.CopilotPackageRequestInfo::|public|odata_type(value:str):None
+msgraph.generated.models.CopilotPackageRequestInfo::|public|package_version():str
+msgraph.generated.models.CopilotPackageRequestInfo::|public|package_version(value:str):None
 msgraph.generated.models.CopilotPackageRequestInfo::|public|requested_by():EmailAddress
 msgraph.generated.models.CopilotPackageRequestInfo::|public|requested_by(value:EmailAddress):None
 msgraph.generated.models.CopilotPackageRequestInfo::|public|requested_date_time():datetime.datetime
@@ -130727,6 +130782,8 @@ msgraph.generated.models.Group::|public|license_processing_state():LicenseProces
 msgraph.generated.models.Group::|public|license_processing_state(value:LicenseProcessingState):None
 msgraph.generated.models.Group::|public|mail():str
 msgraph.generated.models.Group::|public|mail(value:str):None
+msgraph.generated.models.Group::|public|mailbox_id():str
+msgraph.generated.models.Group::|public|mailbox_id(value:str):None
 msgraph.generated.models.Group::|public|mail_enabled():bool
 msgraph.generated.models.Group::|public|mail_enabled(value:bool):None
 msgraph.generated.models.Group::|public|mail_nickname():str
@@ -204575,6 +204632,8 @@ msgraph.generated.solutions.backupRestore.browseSessions.item.browse.BrowsePostR
 msgraph.generated.solutions.backupRestore.browseSessions.item.browse.BrowsePostRequestBody::|public|filter():str
 msgraph.generated.solutions.backupRestore.browseSessions.item.browse.BrowsePostRequestBody::|public|filter(value:str):None
 msgraph.generated.solutions.backupRestore.browseSessions.item.browse.BrowsePostRequestBody::|public|get_field_deserializers():dict[str, Callable[[ParseNode], None]]
+msgraph.generated.solutions.backupRestore.browseSessions.item.browse.BrowsePostRequestBody::|public|optimized_browse():bool
+msgraph.generated.solutions.backupRestore.browseSessions.item.browse.BrowsePostRequestBody::|public|optimized_browse(value:bool):None
 msgraph.generated.solutions.backupRestore.browseSessions.item.browse.BrowsePostRequestBody::|public|order_by():BrowseQueryOrder
 msgraph.generated.solutions.backupRestore.browseSessions.item.browse.BrowsePostRequestBody::|public|order_by(value:BrowseQueryOrder):None
 msgraph.generated.solutions.backupRestore.browseSessions.item.browse.BrowsePostRequestBody::|public|serialize(writer:SerializationWriter):None

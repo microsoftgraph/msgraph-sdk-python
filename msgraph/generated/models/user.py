@@ -329,7 +329,7 @@ class User(DirectoryObject, Parsable):
     skills: Optional[list[str]] = None
     # The identifier that relates the user to the working time schedule triggers. Read-Only. Nullable
     solutions: Optional[UserSolutionRoot] = None
-    # Directory objects that this user sponsors, such as guest users, agent users, agent blueprints, agent blueprint principals, and agent identities. If the user is a member of a group that's a sponsor, the objects sponsored by that group are also included. Read-only. Nullable. Supports $filter, $count, $select, $expand, $top, and $skip.
+    # Directory objects that this user sponsors, such as guest users, agent users, agent blueprints, agent blueprint principals, and agent identities. If the user is a member of a group that's a sponsor, the objects sponsored by that group are also included. Read-only. Nullable. Supports $filter, $count, $select, $expand, and $top.
     sponsor_of: Optional[list[DirectoryObject]] = None
     # The users and groups responsible for this guest's privileges in the tenant and keeping the guest's information and access updated. (HTTP Methods: GET, POST, DELETE.). Supports $expand.
     sponsors: Optional[list[DirectoryObject]] = None

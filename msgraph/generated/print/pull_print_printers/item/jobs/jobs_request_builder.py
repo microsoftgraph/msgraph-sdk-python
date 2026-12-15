@@ -51,9 +51,10 @@ class JobsRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[JobsRequestBuilderGetQueryParameters]] = None) -> Optional[PrintJobCollectionResponse]:
         """
-        The list of jobs that are queued for printing by the printer/printerShare.
+        Get a list of the print jobs that are queued for a pullPrintPrinter. Jobs sent to a pull print printer are held until a user releases them at a member printer.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[PrintJobCollectionResponse]
+        Find more info here: https://learn.microsoft.com/graph/api/pullprintprinter-list-jobs?view=graph-rest-1.0
         """
         request_info = self.to_get_request_information(
             request_configuration
@@ -94,7 +95,7 @@ class JobsRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[JobsRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
-        The list of jobs that are queued for printing by the printer/printerShare.
+        Get a list of the print jobs that are queued for a pullPrintPrinter. Jobs sent to a pull print printer are held until a user releases them at a member printer.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
@@ -158,7 +159,7 @@ class JobsRequestBuilder(BaseRequestBuilder):
     @dataclass
     class JobsRequestBuilderGetQueryParameters():
         """
-        The list of jobs that are queued for printing by the printer/printerShare.
+        Get a list of the print jobs that are queued for a pullPrintPrinter. Jobs sent to a pull print printer are held until a user releases them at a member printer.
         """
         def get_query_parameter(self,original_name: str) -> str:
             """

@@ -45,6 +45,7 @@ if TYPE_CHECKING:
     from .agent_identity import AgentIdentity
     from .agent_identity_blueprint import AgentIdentityBlueprint
     from .agent_identity_blueprint_principal import AgentIdentityBlueprintPrincipal
+    from .agent_registration import AgentRegistration
     from .agent_user import AgentUser
     from .agreement import Agreement
     from .agreement_acceptance import AgreementAcceptance
@@ -1420,6 +1421,10 @@ class Entity(AdditionalDataHolder, BackedModel, Parsable):
             from .agent_identity_blueprint_principal import AgentIdentityBlueprintPrincipal
 
             return AgentIdentityBlueprintPrincipal()
+        if mapping_value.casefold() == "#microsoft.graph.agentRegistration".casefold():
+            from .agent_registration import AgentRegistration
+
+            return AgentRegistration()
         if mapping_value.casefold() == "#microsoft.graph.agentUser".casefold():
             from .agent_user import AgentUser
 
@@ -6238,6 +6243,7 @@ class Entity(AdditionalDataHolder, BackedModel, Parsable):
         from .agent_identity import AgentIdentity
         from .agent_identity_blueprint import AgentIdentityBlueprint
         from .agent_identity_blueprint_principal import AgentIdentityBlueprintPrincipal
+        from .agent_registration import AgentRegistration
         from .agent_user import AgentUser
         from .agreement import Agreement
         from .agreement_acceptance import AgreementAcceptance
@@ -7468,6 +7474,7 @@ class Entity(AdditionalDataHolder, BackedModel, Parsable):
         from .agent_identity import AgentIdentity
         from .agent_identity_blueprint import AgentIdentityBlueprint
         from .agent_identity_blueprint_principal import AgentIdentityBlueprintPrincipal
+        from .agent_registration import AgentRegistration
         from .agent_user import AgentUser
         from .agreement import Agreement
         from .agreement_acceptance import AgreementAcceptance

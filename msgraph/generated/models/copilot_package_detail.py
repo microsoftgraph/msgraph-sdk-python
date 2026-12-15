@@ -15,6 +15,8 @@ from .copilot_package import CopilotPackage
 
 @dataclass
 class CopilotPackageDetail(CopilotPackage, Parsable):
+    # The OdataType property
+    odata_type: Optional[str] = "#microsoft.graph.copilotPackageDetail"
     # The acquireUsersAndGroups property
     acquire_users_and_groups: Optional[list[PackageAccessEntity]] = None
     # The number of distinct users who actively used the package during the reporting period.
@@ -31,9 +33,7 @@ class CopilotPackageDetail(CopilotPackage, Parsable):
     last_used_date_time: Optional[datetime.datetime] = None
     # The longDescription property
     long_description: Optional[str] = None
-    # The OdataType property
-    odata_type: Optional[str] = None
-    # Request metadata returned by an explicit opt-in package detail read. Null when not loaded.
+    # Request metadata snapshot. Select exactly id and requestMetadata on a keyed package GET for metadata only, without Preview or acquisition. Authorization or load failures return an error, not a Preview fallback. Empty requests means metadata loaded with no matching requests. Other reads can return null when metadata is not loaded.
     request_metadata: Optional[CopilotPackageRequestMetadata] = None
     # The sensitivity property
     sensitivity: Optional[str] = None

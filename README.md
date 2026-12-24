@@ -70,8 +70,8 @@ import asyncio
 
 from azure.identity import DeviceCodeCredential
 
-credential = DeviceCodeCredential("client_id",
-                                  "tenant_id")
+credential = DeviceCodeCredential(client_id="client_id",
+                                  tenant_id="tenant_id")
 scopes = ['https://graph.microsoft.com/.default']
 ```
 
@@ -101,8 +101,8 @@ from azure.identity import DeviceCodeCredential
 from msgraph import GraphServiceClient
 
 credentials = DeviceCodeCredential(
-    'CLIENT_ID',
-    'TENANT_ID',
+    client_id='CLIENT_ID',
+    tenant_id='TENANT_ID',
 )
 scopes = ['https://graph.microsoft.com/.default']
 client = GraphServiceClient(credentials=credentials, scopes=scopes)
